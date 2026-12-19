@@ -33,4 +33,3 @@ The existing GitHub Actions workflow (`.github/workflows/build.yml`,
 `runs-on: xcode-27`) builds an unsigned IPA. It must be signed with your own
 certificate/profile before installing, as with upstream builds.
 
-<!-- zh-Hans localization build trigger -->
