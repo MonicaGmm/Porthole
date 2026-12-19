@@ -115,7 +115,7 @@ struct EpicGameTile: View {
             .buttonStyle(TilePress())
             .focusTarget("eg-\(game.appName)", radius: 18, scale: 1.1, secondary: primary, label: "Details", secondaryLabel: primaryLabel, action: open)
             VStack(alignment: .leading, spacing: 3) {
-                Text(game.title).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
+                Text(LocalizedStringKey(game.title)).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
                 detail
             }
             .padding(.horizontal, 4)
@@ -409,7 +409,7 @@ struct EpicGamePage: View {
     }
 
     private func chip(_ symbol: String, _ text: String, _ tint: Color) -> some View {
-        HStack(spacing: 5) { Image(systemName: symbol).font(.system(size: 12, weight: .bold)); Text(text).font(.system(size: 13, weight: .semibold)) }
+        HStack(spacing: 5) { Image(systemName: symbol).font(.system(size: 12, weight: .bold)); Text(LocalizedStringKey(text)).font(.system(size: 13, weight: .semibold)) }
             .foregroundStyle(tint).padding(.horizontal, 12).padding(.vertical, 7).background(tint.opacity(0.15), in: Capsule())
     }
 

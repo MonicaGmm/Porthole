@@ -22,7 +22,7 @@ struct SavesPage: View {
                           info: "One zip of every Windows user's Documents, Saved Games and AppData (caches and Steam's own files left out), to keep in Files or iCloud Drive. A prefix reset or a reinstall takes saves with it; a backup does not.",
                           chevron: false, action: backup)
                 ActionRow(id: "sv-restore", symbol: "arrow.uturn.backward.circle", title: "Restore saves from a backup\u{2026}", chevron: false) { picking = true }
-                if let message { Text(message).font(.footnote).foregroundStyle(Theme.textDim).padding(.horizontal, 6) }
+                if let message { Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(Theme.textDim).padding(.horizontal, 6) }
             }
             Text("Restoring puts the backup's files back and overwrites files with the same names in C:\\users. Games' own folders are not part of a backup.")
                 .font(.footnote).foregroundStyle(Theme.textDim).padding(.horizontal, 6)

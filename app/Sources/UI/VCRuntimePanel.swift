@@ -16,7 +16,7 @@ struct VCRuntimePanel: View {
             case .unpacking:
                 HStack(spacing: 8) { ProgressView().tint(Theme.accent); Text("Checking and unpacking\u{2026}").font(.footnote).foregroundStyle(Theme.textDim) }.padding(.horizontal, 6)
             case .failed(let message):
-                Text(message).font(.footnote).foregroundStyle(Theme.warn).padding(.horizontal, 6)
+                Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(Theme.warn).padding(.horizontal, 6)
             case .idle: EmptyView()
             }
             if !installer.available && !installer.busy {

@@ -46,7 +46,7 @@ struct MenuCard<Content: View>: View {
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.line, lineWidth: 1))
             if let footer, !footer.isEmpty {
-                Text(footer).font(.system(size: 12)).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 4)
+                Text(LocalizedStringKey(footer)).font(.system(size: 12)).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 4)
             }
         }
     }
@@ -63,8 +63,8 @@ struct MenuChoiceRow: View {
         Button(action: action) {
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(title).font(.system(size: regular ? 17 : 15, weight: .semibold)).foregroundStyle(Theme.text)
-                    if let detail { Text(detail).font(.system(size: regular ? 13.5 : 12)).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true) }
+                    Text(LocalizedStringKey(title)).font(.system(size: regular ? 17 : 15, weight: .semibold)).foregroundStyle(Theme.text)
+                    if let detail { Text(LocalizedStringKey(detail)).font(.system(size: regular ? 13.5 : 12)).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true) }
                 }
                 Spacer(minLength: 8)
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
@@ -88,8 +88,8 @@ struct MenuToggleRow: View {
     var body: some View {
         Toggle(isOn: $isOn) {
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.system(size: regular ? 17 : 15, weight: .semibold)).foregroundStyle(Theme.text)
-                if let detail { Text(detail).font(.system(size: regular ? 13.5 : 12)).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true) }
+                Text(LocalizedStringKey(title)).font(.system(size: regular ? 17 : 15, weight: .semibold)).foregroundStyle(Theme.text)
+                if let detail { Text(LocalizedStringKey(detail)).font(.system(size: regular ? 13.5 : 12)).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true) }
             }
         }
         .tint(Theme.accent)
@@ -112,8 +112,8 @@ struct MenuActionRow: View {
             HStack(spacing: regular ? 14 : 10) {
                 if let symbol { Image(systemName: symbol).font(.system(size: regular ? 19 : 16, weight: .semibold)).frame(width: regular ? 28 : 24).foregroundStyle(destructive ? Theme.bad : Theme.accent) }
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(title).font(.system(size: regular ? 17 : 15, weight: .semibold)).foregroundStyle(destructive ? Theme.bad : Theme.text)
-                    if let detail { Text(detail).font(.system(size: regular ? 13.5 : 12)).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true) }
+                    Text(LocalizedStringKey(title)).font(.system(size: regular ? 17 : 15, weight: .semibold)).foregroundStyle(destructive ? Theme.bad : Theme.text)
+                    if let detail { Text(LocalizedStringKey(detail)).font(.system(size: regular ? 13.5 : 12)).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true) }
                 }
                 Spacer(minLength: 8)
                 Image(systemName: "chevron.right").font(.system(size: regular ? 13 : 12, weight: .bold)).foregroundStyle(Theme.textDim.opacity(0.6))
@@ -139,7 +139,7 @@ struct MenuNavRow: View {
             HStack(spacing: regular ? 14 : 12) {
                 Image(systemName: symbol).font(.system(size: regular ? 17 : 14, weight: .semibold)).foregroundStyle(tint)
                     .frame(width: regular ? 38 : 30, height: regular ? 38 : 30).background(tint.opacity(0.17), in: RoundedRectangle(cornerRadius: regular ? 10 : 8, style: .continuous))
-                Text(title).font(.system(size: regular ? 17 : 15, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(1).layoutPriority(2)
+                Text(LocalizedStringKey(title)).font(.system(size: regular ? 17 : 15, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(1).layoutPriority(2)
                 Spacer(minLength: 6)
                 if let value, !value.isEmpty {
                     // The name always shows in full; the value gives way (smaller, then cut).
@@ -169,7 +169,7 @@ struct MenuExpandRow: View {
             Button { withAnimation(.easeOut(duration: 0.2)) { open.toggle() } } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "questionmark.circle").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.accent)
-                    Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.accent).lineLimit(2).multilineTextAlignment(.leading)
+                    Text(LocalizedStringKey(title)).font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.accent).lineLimit(2).multilineTextAlignment(.leading)
                     Spacer(minLength: 8)
                     Image(systemName: "chevron.down").font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.textDim).rotationEffect(.degrees(open ? 180 : 0))
                 }
@@ -180,7 +180,7 @@ struct MenuExpandRow: View {
             .accessibilityAddTraits(.isButton)
             .accessibilityValue(open ? "Expanded" : "Collapsed")
             if open {
-                Text(text).font(.system(size: 12)).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true)
+                Text(LocalizedStringKey(text)).font(.system(size: 12)).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 12).padding(.bottom, 12)
             }
         }
@@ -209,7 +209,7 @@ struct MenuTabBar: View {
                 Button { select(tab.id) } label: {
                     VStack(spacing: 3) {
                         Image(systemName: tab.symbol).font(.system(size: 15, weight: .semibold)).frame(height: 18)
-                        Text(tab.title).font(.system(size: 10.5, weight: .semibold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.72).allowsTightening(true)
+                        Text(LocalizedStringKey(tab.title)).font(.system(size: 10.5, weight: .semibold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.72).allowsTightening(true)
                     }
                     .foregroundStyle(on ? Theme.onAccent : Theme.textDim)
                     .padding(.horizontal, 2)
@@ -242,7 +242,7 @@ struct MenuPillTabs: View {
                 Button { select(tab.id) } label: {
                     VStack(spacing: 4) {
                         Image(systemName: tab.symbol).font(.system(size: 19, weight: .semibold)).frame(height: 24)
-                        Text(tab.title).font(.system(size: 12, weight: .semibold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7).allowsTightening(true)
+                        Text(LocalizedStringKey(tab.title)).font(.system(size: 12, weight: .semibold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7).allowsTightening(true)
                     }
                     .foregroundStyle(on ? Theme.onAccent : Theme.textDim)
                     .padding(.horizontal, 2)
@@ -440,7 +440,7 @@ struct MenuRail: View {
                 Button { select(tab.id) } label: {
                     VStack(spacing: 4) {
                         Image(systemName: tab.symbol).font(.system(size: 19, weight: .semibold)).frame(height: 22)
-                        Text(tab.title).font(.system(size: 10.5, weight: .semibold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7).allowsTightening(true)
+                        Text(LocalizedStringKey(tab.title)).font(.system(size: 10.5, weight: .semibold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7).allowsTightening(true)
                     }
                     .foregroundStyle(on ? Theme.onAccent : Theme.textDim)
                     .frame(width: 78, height: 56)
@@ -536,7 +536,7 @@ struct MenuChrome<Content: View>: View {
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(page ?? current).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.7)
-                if page == nil, let subtitle { Text(subtitle).font(.system(size: 13, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(1) }
+                if page == nil, let subtitle { Text(LocalizedStringKey(subtitle)).font(.system(size: 13, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(1) }
             }
             .layoutPriority(1)
             Spacer(minLength: 8)
@@ -606,8 +606,8 @@ struct MenuChrome<Content: View>: View {
                 .accessibilityLabel("Back to \(backTitle)")
             }
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(heading).font(.system(size: 20, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.8).layoutPriority(2)
-                if let detail { Text(detail).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(1) }
+                Text(LocalizedStringKey(heading)).font(.system(size: 20, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.8).layoutPriority(2)
+                if let detail { Text(LocalizedStringKey(detail)).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(1) }
             }
             Spacer(minLength: 8)
             Button(action: close) {
@@ -654,8 +654,8 @@ struct MenuChrome<Content: View>: View {
                 Text(page).font(.system(size: 18, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.8)
             } else {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(title).font(.system(size: 21, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).layoutPriority(2)
-                    if let subtitle { Text(subtitle).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(1) }
+                    Text(LocalizedStringKey(title)).font(.system(size: 21, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).layoutPriority(2)
+                    if let subtitle { Text(LocalizedStringKey(subtitle)).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(1) }
                 }
             }
             Spacer(minLength: 8)

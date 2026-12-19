@@ -67,10 +67,10 @@ struct SoftwareScreen: View {
                 Image(systemName: item.symbol ?? "shippingbox.fill").font(.system(size: 26, weight: .bold)).foregroundStyle(Theme.accentGradient).frame(width: 54, height: 54)
                     .background(Theme.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(item.title).font(.system(size: 20, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
+                    Text(LocalizedStringKey(item.title)).font(.system(size: 20, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
                     Text(SoftwareFormat.statusLine(item, installed: installed, update: update)).font(.system(size: 13, weight: .medium, design: .rounded))
                         .foregroundStyle(update ? Theme.accent : Theme.textDim)
-                    Text(item.summary).font(.system(size: 13, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(2)
+                    Text(LocalizedStringKey(item.summary)).font(.system(size: 13, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(2)
                     SoftwareProgress(state: state)
                     if addonUpdate && !update { Text("An update for its GPU kernels is available").font(.system(size: 12, weight: .bold, design: .rounded)).foregroundStyle(Theme.accent) }
                 }
@@ -113,7 +113,7 @@ struct SoftwareProgress: View {
         VStack(alignment: .leading, spacing: 6) {
             Capsule().fill(.white.opacity(0.1)).frame(height: 6)
                 .overlay(alignment: .leading) { GeometryReader { geo in Capsule().fill(Theme.accentGradient).frame(width: max(6, geo.size.width * fraction)) } }
-            Text(text).font(.system(size: 12, weight: .bold, design: .rounded)).foregroundStyle(Theme.accent)
+            Text(LocalizedStringKey(text)).font(.system(size: 12, weight: .bold, design: .rounded)).foregroundStyle(Theme.accent)
         }
     }
 }

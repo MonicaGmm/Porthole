@@ -15,7 +15,7 @@ struct StarterLayoutPicker: View {
             AmbientBackdrop(animated: false)
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
-                    Text(title).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
+                    Text(LocalizedStringKey(title)).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
                     Spacer()
                     PillButton(id: "sl-close", title: "Cancel", symbol: "xmark") { dismiss() }
                 }
@@ -40,8 +40,8 @@ struct StarterLayoutPicker: View {
         Button { onPick(layout, title); dismiss() } label: {
             VStack(alignment: .leading, spacing: 10) {
                 LayoutPreview(layout: layout)
-                Text(title).font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
-                Text(detail).font(.system(size: 13)).foregroundStyle(Theme.textDim).lineLimit(3).fixedSize(horizontal: false, vertical: true)
+                Text(LocalizedStringKey(title)).font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
+                Text(LocalizedStringKey(detail)).font(.system(size: 13)).foregroundStyle(Theme.textDim).lineLimit(3).fixedSize(horizontal: false, vertical: true)
                 Text("\(layout.controls.count) control\(layout.controls.count == 1 ? "" : "s")").font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.textDim.opacity(0.8))
             }
             .padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

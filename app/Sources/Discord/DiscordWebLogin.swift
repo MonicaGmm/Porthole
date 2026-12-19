@@ -13,7 +13,7 @@ struct DiscordWebLogin: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                Text(message).font(.footnote).foregroundStyle(.secondary).padding(8).frame(maxWidth: .infinity, alignment: .leading)
+                Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(.secondary).padding(8).frame(maxWidth: .infinity, alignment: .leading)
                 DiscordLoginWebView(onToken: { token in onToken(token); dismiss() }, onMessage: { message = $0 })
             }
             .navigationTitle("Sign in to Discord")

@@ -56,7 +56,7 @@ struct GuideArtView: View {
     private func line(_ w: CGFloat, _ h: CGFloat = 6, _ o: Double = 0.2) -> some View { Capsule().fill(.white.opacity(o)).frame(width: w, height: h) }
 
     private func pill(_ text: String, prominent: Bool = true, ringed: Bool = false) -> some View {
-        Text(text).font(.system(size: 10, weight: .heavy, design: .rounded)).foregroundStyle(prominent ? Color.white : Theme.text)
+        Text(LocalizedStringKey(text)).font(.system(size: 10, weight: .heavy, design: .rounded)).foregroundStyle(prominent ? Color.white : Theme.text)
             .padding(.horizontal, 12).padding(.vertical, 5)
             .background(prominent ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(Color.white.opacity(0.12)), in: Capsule())
             .overlay { ring(ringed, radius: 14) }
@@ -81,7 +81,7 @@ struct GuideArtView: View {
     private func row(_ symbol: String, _ tint: Color, _ title: String, value: String? = nil, ringed: Bool = false) -> some View {
         HStack(spacing: 8) {
             tile(symbol, tint, size: 20)
-            Text(title).font(.system(size: 10.5, weight: .semibold, design: .rounded)).foregroundStyle(Theme.text)
+            Text(LocalizedStringKey(title)).font(.system(size: 10.5, weight: .semibold, design: .rounded)).foregroundStyle(Theme.text)
             Spacer(minLength: 4)
             if let value { Text(value).font(.system(size: 9.5, weight: .semibold, design: .rounded)).foregroundStyle(Theme.textDim) }
         }
@@ -226,7 +226,7 @@ struct GuideArtView: View {
     private func notice(_ symbol: String, _ title: String, _ action: String, ringed: Bool) -> some View {
         HStack(spacing: 8) {
             tile(symbol, .orange, size: 24)
-            VStack(alignment: .leading, spacing: 3) { Text(title).font(.system(size: 10.5, weight: .bold, design: .rounded)).foregroundStyle(Theme.text); line(80, 5, 0.25) }
+            VStack(alignment: .leading, spacing: 3) { Text(LocalizedStringKey(title)).font(.system(size: 10.5, weight: .bold, design: .rounded)).foregroundStyle(Theme.text); line(80, 5, 0.25) }
             Spacer()
             pill(action, prominent: false, ringed: ringed)
             Image(systemName: "xmark").font(.system(size: 9, weight: .bold)).foregroundStyle(Theme.textDim)

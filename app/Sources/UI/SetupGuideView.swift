@@ -286,7 +286,7 @@ struct SetupGuideView: View {
 
     private func header(_ title: String, info: String? = nil, infoTitle: String = "More") -> some View {
         HStack(spacing: 4) {
-            Text(title).font(.system(size: short ? 24 : 28, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).fixedSize(horizontal: false, vertical: true)
+            Text(LocalizedStringKey(title)).font(.system(size: short ? 24 : 28, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).fixedSize(horizontal: false, vertical: true)
             if let info { InfoButton(id: "su-hdr-info", title: infoTitle, text: info) }
             Spacer()
         }

@@ -174,7 +174,7 @@ struct StatusChip: View {
     var body: some View {
         HStack(spacing: 6) {
             Circle().fill(dot).frame(width: 7, height: 7).shadow(color: dot.opacity(0.8), radius: 3)
-            Text(text).font(.footnote.weight(.medium)).foregroundStyle(Theme.text)
+            Text(LocalizedStringKey(text)).font(.footnote.weight(.medium)).foregroundStyle(Theme.text)
         }
         .padding(.horizontal, 10).padding(.vertical, 6)
         .background(Theme.panel, in: Capsule())

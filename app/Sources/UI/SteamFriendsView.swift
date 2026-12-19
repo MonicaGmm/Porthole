@@ -97,7 +97,7 @@ struct SteamFriendsList: View {
         Button(action: action) {
             HStack(spacing: 8) {
                 Image(systemName: symbol).font(.system(size: 13, weight: .semibold))
-                Text(title).font(.system(size: 14, weight: .semibold, design: .rounded))
+                Text(LocalizedStringKey(title)).font(.system(size: 14, weight: .semibold, design: .rounded))
                 Spacer(minLength: 0)
             }
             .foregroundStyle(Theme.accent).padding(.horizontal, 12).frame(minHeight: 44).contentShape(Rectangle())

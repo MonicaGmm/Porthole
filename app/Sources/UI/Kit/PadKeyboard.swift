@@ -122,7 +122,7 @@ struct PadKeyboardSheet: View {
 
     private var header: some View {
         HStack(spacing: 12) {
-            Text(title).font(.system(size: 17, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
+            Text(LocalizedStringKey(title)).font(.system(size: 17, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
             Spacer()
             if secure {
                 Button { revealed.toggle() } label: {
@@ -217,7 +217,7 @@ private struct KeyCap: View, Identifiable {
         Button(action: action) {
             Group {
                 if let symbol { Image(systemName: symbol).font(.system(size: 16, weight: .bold)) }
-                else if let label { Text(label).font(.system(size: label.count > 1 ? 14 : 19, weight: .semibold, design: .rounded)) }
+                else if let label { Text(LocalizedStringKey(label)).font(.system(size: label.count > 1 ? 14 : 19, weight: .semibold, design: .rounded)) }
             }
             .foregroundStyle(accent ? Theme.onAccent : tinted ? Theme.accent : Theme.text)
             .frame(maxWidth: .infinity, maxHeight: .infinity)

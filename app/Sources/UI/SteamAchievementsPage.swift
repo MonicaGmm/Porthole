@@ -55,7 +55,7 @@ struct SteamAchievementsContent: View {
                 .opacity(item.unlocked == nil ? 0.7 : 1)
             VStack(alignment: .leading, spacing: 2) {
                 Text(secret ? "Hidden achievement" : item.name).font(.system(size: 16, weight: .semibold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(2)
-                if !secret, !item.detail.isEmpty { Text(item.detail).font(.footnote).foregroundStyle(Theme.textDim).lineLimit(3) }
+                if !secret, !item.detail.isEmpty { Text(LocalizedStringKey(item.detail)).font(.footnote).foregroundStyle(Theme.textDim).lineLimit(3) }
                 if let line = detailLine(item) { Text(line).font(.caption).foregroundStyle(item.unlocked == nil ? Theme.textDim : Theme.good) }
             }
             Spacer(minLength: 8)

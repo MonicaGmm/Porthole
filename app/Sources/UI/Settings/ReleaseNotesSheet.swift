@@ -21,8 +21,8 @@ struct ReleaseNotesSheet: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(release.title).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.7)
-                        Text(subtitle).font(.footnote).foregroundStyle(Theme.textDim).lineLimit(1)
+                        Text(LocalizedStringKey(release.title)).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(LocalizedStringKey(subtitle)).font(.footnote).foregroundStyle(Theme.textDim).lineLimit(1)
                     }
                     Spacer()
                     PillButton(id: "rn-close", title: "Close", symbol: "xmark", action: close)
@@ -32,7 +32,7 @@ struct ReleaseNotesSheet: View {
                     VStack(alignment: .leading, spacing: 16) {
                         if isInstalled || isOlder { statusChip }
                         if !release.summary.isEmpty {
-                            Text(release.summary).font(.system(size: 17, weight: .semibold, design: .rounded)).foregroundStyle(Theme.text).fixedSize(horizontal: false, vertical: true)
+                            Text(LocalizedStringKey(release.summary)).font(.system(size: 17, weight: .semibold, design: .rounded)).foregroundStyle(Theme.text).fixedSize(horizontal: false, vertical: true)
                                 .padding(.horizontal, 6)
                         }
                         section("New", symbol: "sparkles", tint: Theme.accent, items: release.added)
@@ -76,7 +76,7 @@ struct ReleaseNotesSheet: View {
     @ViewBuilder private func section(_ title: String, symbol: String, tint: Color, items: [String]) -> some View {
         if !items.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
-                Label(title, systemImage: symbol).font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundStyle(tint)
+                Label(LocalizedStringKey(title),  systemImage: symbol).font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundStyle(tint)
                 ForEach(Array(items.enumerated()), id: \.offset) { _, line in
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Circle().fill(tint).frame(width: 6, height: 6).offset(y: -2)
@@ -159,8 +159,8 @@ struct SinceYourVersionSheet: View {
                             Label("Version by version", systemImage: "list.bullet").font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundStyle(Theme.textDim)
                             ForEach(releases) { r in
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(r.title).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text)
-                                    if !r.summary.isEmpty { Text(r.summary).font(.footnote).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true) }
+                                    Text(LocalizedStringKey(r.title)).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text)
+                                    if !r.summary.isEmpty { Text(LocalizedStringKey(r.summary)).font(.footnote).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true) }
                                 }
                             }
                         }
@@ -196,7 +196,7 @@ struct SinceYourVersionSheet: View {
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Circle().fill(tint).frame(width: 6, height: 6).offset(y: -2)
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(item.text).font(.system(size: 15)).foregroundStyle(Theme.text.opacity(0.92)).fixedSize(horizontal: false, vertical: true)
+                            Text(LocalizedStringKey(item.text)).font(.system(size: 15)).foregroundStyle(Theme.text.opacity(0.92)).fixedSize(horizontal: false, vertical: true)
                             Text(item.version).font(.system(size: 11, weight: .bold, design: .rounded)).foregroundStyle(tint)
                                 .padding(.horizontal, 7).padding(.vertical, 2).background(tint.opacity(0.15), in: Capsule())
                         }

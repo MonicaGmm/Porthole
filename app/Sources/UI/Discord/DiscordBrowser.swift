@@ -264,7 +264,7 @@ struct DiscordBrowser: View {
                 }
                 .buttonStyle(.plain).focusTarget("dc-top-back", radius: 22) { if let back { back() } else { actions.close() } }
             }
-            Text(title).font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
+            Text(LocalizedStringKey(title)).font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
             Spacer()
             if embedded && back == nil { settingsButton }
         }
@@ -286,7 +286,7 @@ struct DiscordBrowser: View {
                 settingsButton.padding(.top, short ? 4 : 14).padding(.bottom, other == nil ? (short ? 4 : 10) : (short ? 3 : 6))
                 if let other {
                     Button(action: other.go) {
-                        Text(other.title).font(.system(size: 12, weight: .bold, design: .rounded)).frame(width: short ? 52 : 64, height: short ? 26 : 30).background(Theme.panelHigh, in: Capsule()).foregroundStyle(Theme.text)
+                        Text(LocalizedStringKey(other.title)).font(.system(size: 12, weight: .bold, design: .rounded)).frame(width: short ? 52 : 64, height: short ? 26 : 30).background(Theme.panelHigh, in: Capsule()).foregroundStyle(Theme.text)
                     }
                     .buttonStyle(.plain).accessibilityLabel("Show \(other.title)").focusTarget("dc-other", radius: 15) { other.go() }
                     .padding(.bottom, short ? 4 : 10)
@@ -335,7 +335,7 @@ struct DiscordBrowser: View {
         }
         .buttonStyle(.plain)
         .focusTarget(id, radius: 18, action: action)
-        .accessibilityLabel(title)
+        .accessibilityLabel(LocalizedStringKey(title))
     }
 
     /// The call this account is in, always in sight on the rail: green, with who is talking.
@@ -369,8 +369,8 @@ struct DiscordBrowser: View {
             HStack(spacing: 14) {
                 icon()
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
-                    Text(detail).font(.footnote).foregroundStyle(Theme.textDim)
+                    Text(LocalizedStringKey(title)).font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
+                    Text(LocalizedStringKey(detail)).font(.footnote).foregroundStyle(Theme.textDim)
                 }
                 Spacer()
                 if badge > 0 { DiscordCountBadge(count: badge) }
@@ -525,7 +525,7 @@ struct DiscordBrowser: View {
                             .padding(.horizontal, 12).frame(height: 34).background(Theme.accent.opacity(0.14), in: Capsule())
                     }
                     .buttonStyle(.plain).focusTarget("dc-post-back", radius: 17) { openPost = nil }
-                    Text(post.title).font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
+                    Text(LocalizedStringKey(post.title)).font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
                     if post.locked { Label("Locked", systemImage: "lock.fill").font(.caption.weight(.semibold)).foregroundStyle(Theme.warn) }
                     Spacer()
                     refreshButton(id: post.id)
@@ -567,7 +567,7 @@ struct DiscordBrowser: View {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 6) {
                         if post.pinned { Image(systemName: "pin.fill").font(.system(size: 12)).foregroundStyle(Theme.accent) }
-                        Text(post.title).font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(2).multilineTextAlignment(.leading)
+                        Text(LocalizedStringKey(post.title)).font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(2).multilineTextAlignment(.leading)
                     }
                     if !post.preview.isEmpty { Text(post.preview).font(.system(size: 14)).foregroundStyle(Theme.text.opacity(0.8)).lineLimit(2).multilineTextAlignment(.leading) }
                     if !post.tags.isEmpty {
@@ -663,7 +663,7 @@ struct DiscordBrowser: View {
                 VStack(alignment: .leading, spacing: 12) { voiceButtons(inThis: inThis, guild: guild, channel: channel).fixedSize(horizontal: true, vertical: false) }
             }
             if inThis, let status = data.callStatus {
-                Label(status, systemImage: "checkmark.circle.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.good)
+                Label(LocalizedStringKey(status),  systemImage: "checkmark.circle.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.good)
             }
             Text(members.isEmpty ? "Nobody is in this channel." : "In this channel, \(members.count)").font(.system(size: 13, weight: .heavy, design: .rounded)).tracking(0.5)
                 .foregroundStyle(Theme.textDim).textCase(.uppercase)
@@ -786,8 +786,8 @@ struct DiscordBrowser: View {
     private func notice(symbol: String, title: String, detail: String) -> some View {
         VStack(spacing: 10) {
             Image(systemName: symbol).font(.system(size: 36)).foregroundStyle(Theme.textDim)
-            Text(title).font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
-            Text(detail).font(.subheadline).foregroundStyle(Theme.textDim).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            Text(LocalizedStringKey(title)).font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
+            Text(LocalizedStringKey(detail)).font(.subheadline).foregroundStyle(Theme.textDim).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity).padding(24).background(Theme.panel, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
@@ -904,7 +904,7 @@ struct DiscordBrowser: View {
                 VStack(alignment: .leading, spacing: 6) {
                     if let provider = e.provider { Text(provider).font(.caption).foregroundStyle(Theme.textDim).lineLimit(1) }
                     if let author = e.author { Text(author).font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.text).lineLimit(1) }
-                    if let title = e.title { Text(title).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.accent).lineLimit(3).fixedSize(horizontal: false, vertical: true) }
+                    if let title = e.title { Text(LocalizedStringKey(title)).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.accent).lineLimit(3).fixedSize(horizontal: false, vertical: true) }
                     if let text = e.description { Text(Self.styled(text)).font(.system(size: 14)).foregroundStyle(Theme.text.opacity(0.9)).lineLimit(8).fixedSize(horizontal: false, vertical: true) }
                     ForEach(Array(e.fields.enumerated()), id: \.offset) { _, f in
                         VStack(alignment: .leading, spacing: 1) {
@@ -920,7 +920,7 @@ struct DiscordBrowser: View {
                         }
                         .buttonStyle(.plain).accessibilityLabel(e.title ?? "Picture").accessibilityHint("Opens the picture")
                     }
-                    if let footer = e.footer { Text(footer).font(.caption2).foregroundStyle(Theme.textDim).lineLimit(2) }
+                    if let footer = e.footer { Text(LocalizedStringKey(footer)).font(.caption2).foregroundStyle(Theme.textDim).lineLimit(2) }
                 }
                 Spacer(minLength: 0)
                 if e.imageURL == nil, let thumb = e.thumbnailURL {
@@ -1059,7 +1059,7 @@ struct DiscordBrowser: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: short ? 8 : 12) {
                     Image(systemName: c.isGroup ? "person.3.fill" : "at").font(.system(size: short ? 16 : 20, weight: .semibold)).foregroundStyle(Theme.textDim)
-                    Text(c.title).font(.system(size: short ? 18 : 24, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
+                    Text(LocalizedStringKey(c.title)).font(.system(size: short ? 18 : 24, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
                     Spacer()
                     if !c.isGroup, let user = c.users.first { roundButton("person.crop.circle", id: "dc-dm-profile", label: "Profile") { profileRequest = ProfileRequest(user: user) } }
                     roundButton("phone.fill", id: "dc-dm-call", label: "Call") { actions.callDirect(c.id) }
@@ -1083,7 +1083,7 @@ struct DiscordBrowser: View {
         Button(action: action) {
             Image(systemName: symbol).font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text).frame(width: short ? 34 : 40, height: short ? 34 : 40).background(Theme.panelHigh, in: Circle())
         }
-        .buttonStyle(.plain).accessibilityLabel(label)
+        .buttonStyle(.plain).accessibilityLabel(LocalizedStringKey(label))
         .focusTarget(id, radius: 20, action: action)
     }
 
@@ -1129,7 +1129,7 @@ struct DiscordBrowser: View {
     private func directCallBar(_ title: String) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Label("In a call: \(title)", systemImage: "phone.fill").font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.good).lineLimit(1)
-            if let status = data.callStatus { Text(status).font(.footnote).foregroundStyle(Theme.textDim) }
+            if let status = data.callStatus { Text(LocalizedStringKey(status)).font(.footnote).foregroundStyle(Theme.textDim) }
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 10) { directCallButtons.fixedSize(horizontal: true, vertical: false) }
                 VStack(alignment: .leading, spacing: 10) { directCallButtons.fixedSize(horizontal: true, vertical: false) }
@@ -1225,7 +1225,7 @@ struct DiscordBrowser: View {
     }
 
     private func emptyNote(_ text: String) -> some View {
-        Text(text).font(.subheadline).foregroundStyle(Theme.textDim).multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(24)
+        Text(LocalizedStringKey(text)).font(.subheadline).foregroundStyle(Theme.textDim).multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(24)
     }
 
     // MARK: Moving around

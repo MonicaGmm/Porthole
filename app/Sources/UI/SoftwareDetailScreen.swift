@@ -82,7 +82,7 @@ struct SoftwareDetailScreen: View {
                 panel(update: update || (exact && now != nil && now?.id != pack.id)) {
                     HStack(spacing: 10) {
                         Image(systemName: exact ? "checkmark.seal.fill" : "bolt.horizontal.fill").font(.system(size: 20, weight: .bold)).foregroundStyle(exact ? Theme.good : Theme.accent)
-                        Text(pack.title).font(.system(size: 17, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
+                        Text(LocalizedStringKey(pack.title)).font(.system(size: 17, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
                     }
                     Text(exact
                          ? "Made for this device's GPU on iOS \(pack.os ?? SoftwareStore.systemVersion): shadows of see-through surfaces (leaves, glass) render as they should."
@@ -127,8 +127,8 @@ struct SoftwareDetailScreen: View {
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: symbol).font(.system(size: 16, weight: .bold)).foregroundStyle(tint).frame(width: 22)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(issue.title).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).fixedSize(horizontal: false, vertical: true)
-                            Text(issue.detail).font(.system(size: 14, design: .rounded)).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true)
+                            Text(LocalizedStringKey(issue.title)).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).fixedSize(horizontal: false, vertical: true)
+                            Text(LocalizedStringKey(issue.detail)).font(.system(size: 14, design: .rounded)).foregroundStyle(Theme.textDim).fixedSize(horizontal: false, vertical: true)
                             if let found = issue.found { Text(found).font(.system(size: 12, weight: .semibold, design: .rounded)).foregroundStyle(Theme.textDim.opacity(0.8)) }
                         }
                     }

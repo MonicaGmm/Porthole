@@ -36,7 +36,7 @@ struct GameBindsSection: View {
                     }
                     ActionRow(id: "bs-new", symbol: "plus.circle.fill", title: "New bind set", subtitle: "Starts from this game's current controller settings", chevron: false) { create(g) }
                     ActionRow(id: "bs-import", symbol: "square.and.arrow.down", title: "Import from a file\u{2026}", subtitle: ".portholebinds", chevron: false) { importing = true }
-                    if let message { Text(message).font(.footnote).foregroundStyle(Theme.textDim).padding(.horizontal, 6) }
+                    if let message { Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(Theme.textDim).padding(.horizontal, 6) }
                 }
                 SettingsGroup(title: "Community") {
                     ActionRow(id: "bs-browse", symbol: "person.2.fill", title: "Shared binds for this game", subtitle: "Binds and touch layouts other people shared; rate them and add the ones you like", chevron: true) { browsing = true }

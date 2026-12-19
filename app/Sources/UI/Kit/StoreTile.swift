@@ -86,13 +86,13 @@ struct StoreSheetShell<Art: View, Content: View>: View {
                             .overlay { art }
                             .overlay(alignment: .bottom) { LinearGradient(colors: [.clear, .black.opacity(0.7)], startPoint: .top, endPoint: .bottom).frame(height: 90) }
                             .overlay(alignment: .bottomLeading) {
-                                Text(title).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.6)
+                                Text(LocalizedStringKey(title)).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.6)
                                     .shadow(color: .black.opacity(0.6), radius: 8, y: 2).padding(16)
                             }
                             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                             .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(.white.opacity(0.2), lineWidth: 1))
                             .shadow(color: .black.opacity(0.4), radius: 14, y: 8)
-                        if let subtitle { Text(subtitle).font(.system(size: 15, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim) }
+                        if let subtitle { Text(LocalizedStringKey(subtitle)).font(.system(size: 15, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim) }
                         content
                     }
                     .padding(.horizontal, 20).padding(.bottom, 24)
@@ -116,7 +116,7 @@ struct StoreSheetButton: View {
 
     var body: some View {
         Button(action: action) {
-            Label(title, systemImage: symbol).font(.system(size: 16, weight: .bold, design: .rounded))
+            Label(LocalizedStringKey(title),  systemImage: symbol).font(.system(size: 16, weight: .bold, design: .rounded))
                 .foregroundStyle(prominent ? Theme.onAccent : (destructive ? Theme.bad : Theme.text))
                 .frame(maxWidth: .infinity).padding(.vertical, 13)
                 .background { Capsule().fill(prominent ? AnyShapeStyle(Theme.accentGradient) : AnyShapeStyle(destructive ? Theme.bad.opacity(0.14) : Theme.panel)) }

@@ -47,8 +47,8 @@ struct ConfirmSheet: View {
         ZStack {
             AmbientBackdrop(animated: false)
             VStack(alignment: .leading, spacing: 16) {
-                Text(title).font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
-                if let message { Text(message).font(.body).foregroundStyle(Theme.text.opacity(0.85)).fixedSize(horizontal: false, vertical: true) }
+                Text(LocalizedStringKey(title)).font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
+                if let message { Text(LocalizedStringKey(message)).font(.body).foregroundStyle(Theme.text.opacity(0.85)).fixedSize(horizontal: false, vertical: true) }
                 Spacer(minLength: 4)
                 HStack(spacing: 12) {
                     PillButton(id: "confirm-no", title: "Cancel", symbol: "xmark") { done(false) }
@@ -106,7 +106,7 @@ struct TextReaderSheet: View {
             AmbientBackdrop(animated: false)
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text(title).font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(2)
+                    Text(LocalizedStringKey(title)).font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(2)
                     Spacer()
                     PillButton(id: "reader-close", title: "Close", symbol: "xmark", action: done)
                 }
@@ -149,7 +149,7 @@ struct KitSheet<Content: View>: View {
             AmbientBackdrop(animated: false)
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 12) {
-                    Text(title).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(LocalizedStringKey(title)).font(.system(size: 26, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.7)
                     Spacer()
                     PillButton(id: "sheet-close", title: closeTitle, symbol: closeSymbol, action: close)
                 }

@@ -49,7 +49,7 @@ struct UpdateProgressOverlay: View {
             Image(systemName: icon(job)).font(.system(size: 40, weight: .bold)).foregroundStyle(tint(job))
             VStack(spacing: 4) {
                 Text(heading(job)).font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
-                Text(job.title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textDim)
+                Text(LocalizedStringKey(job.title)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textDim)
             }
             if !job.isFinished {
                 if let question = CellularGuard.shared.hostedQuestion { cellularQuestion(question) }
@@ -87,7 +87,7 @@ struct UpdateProgressOverlay: View {
                 Image(systemName: "network.badge.shield.half.filled").font(.system(size: 22, weight: .bold)).foregroundStyle(Theme.accent)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Pause your VPN?").font(.system(size: 17, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
-                    Text(text).font(.footnote).foregroundStyle(Theme.text.opacity(0.9)).fixedSize(horizontal: false, vertical: true)
+                    Text(LocalizedStringKey(text)).font(.footnote).foregroundStyle(Theme.text.opacity(0.9)).fixedSize(horizontal: false, vertical: true)
                 }
             }
             HStack(spacing: 10) {
@@ -109,7 +109,7 @@ struct UpdateProgressOverlay: View {
                 Image(systemName: "antenna.radiowaves.left.and.right.slash").font(.system(size: 22, weight: .bold)).foregroundStyle(Theme.accent)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Switch cellular data off?").font(.system(size: 17, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
-                    Text(text).font(.footnote).foregroundStyle(Theme.text.opacity(0.9)).fixedSize(horizontal: false, vertical: true)
+                    Text(LocalizedStringKey(text)).font(.footnote).foregroundStyle(Theme.text.opacity(0.9)).fixedSize(horizontal: false, vertical: true)
                 }
             }
             HStack(spacing: 10) {
@@ -181,7 +181,7 @@ struct UpdateProgressOverlay: View {
                 let done = step.rawValue < now.rawValue, active = step == now
                 HStack(spacing: 6) {
                     Image(systemName: done ? "checkmark.circle.fill" : step.symbol).font(.system(size: 14, weight: .bold))
-                    Text(step.title).font(.system(size: 13, weight: active ? .heavy : .semibold, design: .rounded))
+                    Text(LocalizedStringKey(step.title)).font(.system(size: 13, weight: active ? .heavy : .semibold, design: .rounded))
                 }
                 .foregroundStyle(done ? Theme.good : active ? Theme.accent : Theme.textDim)
                 .padding(.horizontal, 10).padding(.vertical, 7)

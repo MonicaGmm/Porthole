@@ -94,8 +94,8 @@ struct DefaultControlsPicker: View {
                     .overlay(alignment: .topTrailing) {
                         if selected { Image(systemName: "checkmark.circle.fill").font(.system(size: 20)).foregroundStyle(Theme.accent, Theme.onAccent).padding(6) }
                     }
-                Text(kind.title).font(.system(size: 16, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.8)
-                Text(kind.detail)
+                Text(LocalizedStringKey(kind.title)).font(.system(size: 16, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.8)
+                Text(LocalizedStringKey(kind.detail))
                     .font(.system(size: 13, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
             }
             .padding(10)
@@ -107,7 +107,7 @@ struct DefaultControlsPicker: View {
         }
         .buttonStyle(.plain)
         .focusTarget("dc-\(kind.rawValue)", radius: 16, scale: 1.02) { select(kind) }
-        .accessibilityLabel(kind.title)
+        .accessibilityLabel(LocalizedStringKey(kind.title))
         .accessibilityHint(available ? kind.detail : "Nothing saved yet")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
@@ -144,7 +144,7 @@ struct LayoutPreview: View {
                         ZStack {
                             if round { Circle().fill(Theme.accent.opacity(0.3)).overlay(Circle().strokeBorder(Theme.accent.opacity(0.8), lineWidth: 1)) }
                             else { RoundedRectangle(cornerRadius: d * 0.3, style: .continuous).fill(.white.opacity(0.22)).overlay(RoundedRectangle(cornerRadius: d * 0.3, style: .continuous).strokeBorder(.white.opacity(0.55), lineWidth: 1)) }
-                            if d >= 14, !c.label.isEmpty { Text(c.label).font(.system(size: min(d * 0.42, 11), weight: .bold, design: .rounded)).foregroundStyle(.white.opacity(0.9)).minimumScaleFactor(0.5).lineLimit(1) }
+                            if d >= 14, !c.label.isEmpty { Text(LocalizedStringKey(c.label)).font(.system(size: min(d * 0.42, 11), weight: .bold, design: .rounded)).foregroundStyle(.white.opacity(0.9)).minimumScaleFactor(0.5).lineLimit(1) }
                         }
                         .frame(width: d, height: d)
                         .position(x: w * CGFloat(c.x), y: h * CGFloat(c.y))
@@ -153,7 +153,7 @@ struct LayoutPreview: View {
                     Image(systemName: "questionmark").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.textDim)
                 }
                 if let caption {
-                    Text(caption).font(.system(size: 10, weight: .heavy, design: .rounded)).foregroundStyle(.white.opacity(0.85))
+                    Text(LocalizedStringKey(caption)).font(.system(size: 10, weight: .heavy, design: .rounded)).foregroundStyle(.white.opacity(0.85))
                         .padding(.horizontal, 6).padding(.vertical, 2).background(.black.opacity(0.55), in: Capsule())
                         .position(x: w / 2, y: h * 0.5)
                 }

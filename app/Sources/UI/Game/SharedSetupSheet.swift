@@ -36,7 +36,7 @@ struct SharedSetupSheet: View {
                     PillButton(id: "ss-clip", title: "Read it from the clipboard", symbol: "doc.on.clipboard") { fromClipboard() }
                     PillButton(id: "ss-file", title: "Choose a file", symbol: "folder") { picking = true }
                 }
-                if let message { Text(message).font(.footnote).foregroundStyle(Theme.warn).padding(.horizontal, 6) }
+                if let message { Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(Theme.warn).padding(.horizontal, 6) }
                 Text("A setup is a \u{201C}.\(GameSetupShare.fileExtension)\u{201D} file or one line of text that starts with \u{201C}porthole-setup1:\u{201D}, made with Share this game's setup.").font(.footnote).foregroundStyle(Theme.textDim).padding(.horizontal, 6)
             }
         }

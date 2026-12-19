@@ -111,7 +111,7 @@ struct LaunchView: View {
                     Text(data.headline).font(.system(size: tight ? 24 : 30, weight: .heavy, design: .rounded)).foregroundStyle(.white)
                         .multilineTextAlignment(textAlign).fixedSize(horizontal: false, vertical: true).contentTransition(.opacity)
                     if let detail = data.detail {
-                        Text(detail).font(.system(size: 14, design: .rounded)).foregroundStyle(.white.opacity(0.6)).multilineTextAlignment(textAlign)
+                        Text(LocalizedStringKey(detail)).font(.system(size: 14, design: .rounded)).foregroundStyle(.white.opacity(0.6)).multilineTextAlignment(textAlign)
                             .fixedSize(horizontal: false, vertical: true).lineLimit(tight ? 2 : 4)
                     }
                     patience(textAlign: textAlign)
@@ -185,7 +185,7 @@ struct LaunchView: View {
             // It does not: small tags that wrap between items, so a dot never ends or starts a line.
             FlowLayout(spacing: 6) {
                 ForEach(Array(texts.enumerated()), id: \.offset) { _, text in
-                    Text(text).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                    Text(LocalizedStringKey(text)).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
                         .padding(.horizontal, 9).padding(.vertical, 3).background(.white.opacity(0.07), in: Capsule())
                 }
             }
@@ -279,7 +279,7 @@ struct LaunchView: View {
         var body: some View {
             HStack(alignment: .center, spacing: 12) {
                 indicator.frame(width: 24, height: 24)
-                Text(step.title).font(.system(size: compact ? 14 : 16, weight: step.state == .active ? .bold : .medium, design: .rounded))
+                Text(LocalizedStringKey(step.title)).font(.system(size: compact ? 14 : 16, weight: step.state == .active ? .bold : .medium, design: .rounded))
                     .foregroundStyle(step.state == .pending ? .white.opacity(0.4) : .white)
                 Spacer(minLength: 0)
             }

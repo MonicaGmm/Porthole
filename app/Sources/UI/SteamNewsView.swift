@@ -37,11 +37,11 @@ struct SteamNewsList: View {
     private func card(_ item: SteamNewsItem) -> some View {
         let open = { if canOpen, let url = item.url { openURL(url) } }
         return VStack(alignment: .leading, spacing: 4) {
-            Text(item.title).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).multilineTextAlignment(.leading)
+            Text(LocalizedStringKey(item.title)).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).multilineTextAlignment(.leading)
             Text([RelativeDateTimeFormatter().localizedString(for: item.date, relativeTo: Date()), item.source].filter { !$0.isEmpty }.joined(separator: " \u{00B7} "))
                 .font(.system(size: 12)).foregroundStyle(Theme.accent)
             if !item.summary.isEmpty {
-                Text(item.summary).font(.system(size: 13)).foregroundStyle(Theme.textDim).lineLimit(6).multilineTextAlignment(.leading)
+                Text(LocalizedStringKey(item.summary)).font(.system(size: 13)).foregroundStyle(Theme.textDim).lineLimit(6).multilineTextAlignment(.leading)
             }
             if canOpen, item.url != nil {
                 Text("Read on Steam").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.accent).padding(.top, 2)

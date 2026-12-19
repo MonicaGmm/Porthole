@@ -253,7 +253,7 @@ struct CoachOverlayView: View {
                 }
                 .buttonStyle(.plain).accessibilityLabel("End the tutorial")
             }
-            Text(step.title).font(.system(size: 19, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).fixedSize(horizontal: false, vertical: true)
+            Text(LocalizedStringKey(step.title)).font(.system(size: 19, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).fixedSize(horizontal: false, vertical: true)
             Text(missing ? "I can't find this on the screen. Go to the right screen yourself, or skip this step." : (coach.phase == .scrolling ? "\(step.title) is further along this screen. Scroll to bring it into view; I will point at it." : step.text))
                 .font(.system(size: 14.5)).foregroundStyle(Theme.text.opacity(0.9)).fixedSize(horizontal: false, vertical: true)
             if !step.points.isEmpty && !missing {
@@ -261,7 +261,7 @@ struct CoachOverlayView: View {
                     ForEach(step.points, id: \.self) { p in
                         HStack(alignment: .top, spacing: 9) {
                             Image(systemName: p.symbol).font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.accent).frame(width: 20)
-                            Text(p.text).font(.system(size: 13.5)).foregroundStyle(Theme.text.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
+                            Text(LocalizedStringKey(p.text)).font(.system(size: 13.5)).foregroundStyle(Theme.text.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }
@@ -320,7 +320,7 @@ struct CoachOverlayView: View {
     }
 
     private func primary(_ title: String, _ symbol: String) -> some View {
-        Label(title, systemImage: symbol).labelStyle(TrailingIcon()).font(.system(size: 14, weight: .bold, design: .rounded)).foregroundStyle(Theme.onAccent)
+        Label(LocalizedStringKey(title),  systemImage: symbol).labelStyle(TrailingIcon()).font(.system(size: 14, weight: .bold, design: .rounded)).foregroundStyle(Theme.onAccent)
             .padding(.horizontal, 16).frame(minHeight: 38).background(Theme.accentGradient, in: Capsule())
     }
 

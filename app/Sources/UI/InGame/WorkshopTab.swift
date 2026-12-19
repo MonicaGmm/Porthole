@@ -150,7 +150,7 @@ struct WorkshopTab: View {
                 }
                 .frame(width: 54, height: 54).clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(item.title).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(2).multilineTextAlignment(.leading)
+                    Text(LocalizedStringKey(item.title)).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(2).multilineTextAlignment(.leading)
                     if let line = stats(item) { Text(line).font(.system(size: 11)).foregroundStyle(Theme.textDim) }
                     statusLine(state: state, present: present, item: item)
                 }

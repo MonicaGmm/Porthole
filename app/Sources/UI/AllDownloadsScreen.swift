@@ -329,7 +329,7 @@ struct AllDownloadsScreen: View {
             HStack(spacing: 14) {
                 art(item, width: 120).id(item.id)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(item.title).font(.system(size: 18, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(2)
+                    Text(LocalizedStringKey(item.title)).font(.system(size: 18, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(2)
                     Text(phaseText(p)).font(.footnote.monospacedDigit()).foregroundStyle(Theme.textDim)
                 }
                 Spacer(minLength: 0)
@@ -358,7 +358,7 @@ struct AllDownloadsScreen: View {
             HStack(spacing: 12) {
                 art(item, width: sizeClass == .compact ? 84 : 110)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(item.title).font(.system(size: 16, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(2)
+                    Text(LocalizedStringKey(item.title)).font(.system(size: 16, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(2)
                     Text("\(item.store.title) \u{00B7} \(line)").font(.caption).foregroundStyle(lineColor).lineLimit(3)
                 }
                 .contentShape(Rectangle())

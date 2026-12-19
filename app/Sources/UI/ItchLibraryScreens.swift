@@ -63,7 +63,7 @@ struct ItchGameTile: View {
             .buttonStyle(TilePress())
             .focusTarget("ig-\(game.id)", radius: 18, scale: 1.1, action: open)
             VStack(alignment: .leading, spacing: 3) {
-                Text(game.title).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
+                Text(LocalizedStringKey(game.title)).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
                 if install?.state == .active {
                     TileProgress(value: install?.progress.fraction ?? 0)
                     Text(EpicText.progress(install?.progress ?? SteamDownloadProgress())).font(.caption2).foregroundStyle(Theme.textDim)
@@ -135,7 +135,7 @@ struct ItchGameSheet: View {
 
     var body: some View {
         StoreSheetShell(store: .itch, title: game.title, subtitle: game.author.map { "by \($0)" }, close: { dismiss() }, art: { EpicArtView(url: game.cover) }) {
-                    if let summary = game.summary, !summary.isEmpty { Text(summary).font(.footnote).foregroundStyle(.secondary) }
+                    if let summary = game.summary, !summary.isEmpty { Text(LocalizedStringKey(summary)).font(.footnote).foregroundStyle(.secondary) }
                     actions
                     if let error = installer.error { Label(error, systemImage: "exclamationmark.triangle.fill").font(.footnote).foregroundStyle(.red) }
                     if let page = game.page { Link(destination: page) { Label("Open on itch.io", systemImage: "safari") }.font(.subheadline) }
@@ -208,7 +208,7 @@ struct ItchGameSheet: View {
         }
     }
 
-    private func note(_ text: String) -> some View { Text(text).font(.footnote).foregroundStyle(Theme.textDim) }
+    private func note(_ text: String) -> some View { Text(LocalizedStringKey(text)).font(.footnote).foregroundStyle(Theme.textDim) }
 
     private func button(_ title: String, symbol: String, prominent: Bool = false, role: ButtonRole? = nil, action: @escaping () -> Void) -> some View {
         StoreSheetButton(title: title, symbol: symbol, prominent: prominent, destructive: role == .destructive, action: action)

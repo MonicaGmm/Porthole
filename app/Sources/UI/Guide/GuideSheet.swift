@@ -89,9 +89,9 @@ struct GuideSheet: View {
 
     private var text: some View {
         VStack(spacing: 12) {
-            if step.art != nil { Label(step.title, systemImage: step.symbol).labelStyle(TitleIconLabelStyle()) }
-            else { Text(step.title).font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).multilineTextAlignment(.center) }
-            Text(step.text).font(.body).foregroundStyle(Theme.text.opacity(0.88)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            if step.art != nil { Label(LocalizedStringKey(step.title),  systemImage: step.symbol).labelStyle(TitleIconLabelStyle()) }
+            else { Text(LocalizedStringKey(step.title)).font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).multilineTextAlignment(.center) }
+            Text(LocalizedStringKey(step.text)).font(.body).foregroundStyle(Theme.text.opacity(0.88)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             if let action = step.action {
                 PillButton(id: "guide-action", title: action.title, symbol: action.symbol) { perform(action) }.padding(.top, 4)
             }

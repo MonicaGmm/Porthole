@@ -126,7 +126,7 @@ struct SharedBindDetailSheet: View {
                         SettingsGroup(title: "Use it") {
                             ActionRow(id: "sd-add", symbol: alreadyAdded ? "checkmark.circle.fill" : "plus.circle.fill", title: alreadyAdded ? "Already in your sets" : "Add to my sets",
                                       subtitle: "A copy you can change. It is not used until you pick it.", chevron: false) { add() }
-                            if let message { Text(message).font(.footnote).foregroundStyle(Theme.textDim).padding(.horizontal, 6) }
+                            if let message { Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(Theme.textDim).padding(.horizontal, 6) }
                         }
                         if let d = detail { preview(d) }
                         SettingsGroup(title: "Reviews") {
@@ -301,7 +301,7 @@ struct BindSetSharingGroup: View {
                     ActionRow(id: "sh-share", symbol: "square.and.arrow.up.on.square", title: "Share this set", subtitle: "Anyone with Porthole can find it for this game",
                               info: "Shares the controller binds and the touch layout so other people can add them. The name, notes and control labels you typed are shown to others only after they have been approved. No account or name of yours is sent.", chevron: false) { confirmShare = true }
                 }
-                if let message { Text(message).font(.footnote).foregroundStyle(Theme.textDim).padding(.horizontal, 6) }
+                if let message { Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(Theme.textDim).padding(.horizontal, 6) }
             }
             .task { if store.available { await store.refreshMine() } }
             .confirm(remote == nil ? "Share \u{201C}\(s.name)\u{201D}?" : "Update the shared copy?", message: "Everyone using Porthole can see its binds and layout. Its name, notes and control labels appear after approval. You can stop sharing at any time.",
