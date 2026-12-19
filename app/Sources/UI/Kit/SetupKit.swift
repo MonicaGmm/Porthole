@@ -83,8 +83,8 @@ struct SetupStepCard: View {
                     .frame(width: 20, height: 20).background(Theme.accentGradient, in: Circle()).offset(x: -4, y: -4)
             }
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Theme.text)
-                Text(subtitle).font(.footnote).foregroundStyle(Theme.textDim).lineLimit(2)
+                Text(LocalizedStringKey(title)).font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Theme.text)
+                Text(LocalizedStringKey(subtitle)).font(.footnote).foregroundStyle(Theme.textDim).lineLimit(2)
             }
             Spacer(minLength: 8)
             Text(tag).font(.caption2.weight(.bold)).foregroundStyle(tagGood ? Theme.good : Theme.textDim)
@@ -114,7 +114,7 @@ struct StoreSignInRow: View {
             HStack(spacing: 12) {
                 StoreBadgeBacked(store: store, size: 38)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(store.title).font(.system(size: 16, weight: .semibold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
+                    Text(LocalizedStringKey(store.title)).font(.system(size: 16, weight: .semibold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
                     HStack(spacing: 5) {
                         Circle().fill(signedIn ? Theme.good : Theme.textDim.opacity(0.6)).frame(width: 7, height: 7)
                         Text(signedIn ? "Signed in" : "Not signed in").font(.footnote).foregroundStyle(Theme.textDim)

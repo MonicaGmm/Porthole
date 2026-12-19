@@ -213,7 +213,7 @@ struct KeyboardMouseTestContent: View {
     }
 
     private func emptyCard(_ symbol: String, _ text: String) -> some View {
-        Label(text, systemImage: symbol)
+        Label(LocalizedStringKey(text),  systemImage: symbol)
             .font(.callout).foregroundStyle(Theme.textDim)
             .padding(14).frame(maxWidth: .infinity, alignment: .leading)
             .background(GlassFill.panel, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -246,13 +246,13 @@ struct KeyboardDiagram: View {
     private func cap(_ key: KeySpec, unit: CGFloat, gap: CGFloat) -> some View {
         let code = UInt(key.code.rawValue)
         let isHeld = held.contains(code), was = ever.contains(code)
-        return Text(key.label)
+        return Text(LocalizedStringKey(key.label))
             .font(.system(size: min(13, max(8, unit * 0.5)), weight: .semibold, design: .rounded)).minimumScaleFactor(0.5).lineLimit(1)
             .foregroundStyle(isHeld ? Theme.onAccent : Theme.text)
             .frame(width: unit * key.width + gap * (key.width - 1), height: 30)
             .background(isHeld ? Theme.accent : Theme.panelHigh, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(was ? Theme.accent : Theme.line, lineWidth: was ? 1.5 : 0.5))
-            .accessibilityLabel(key.label)
+            .accessibilityLabel(LocalizedStringKey(key.label))
             .accessibilityValue(isHeld ? "pressed" : "not pressed")
     }
 }

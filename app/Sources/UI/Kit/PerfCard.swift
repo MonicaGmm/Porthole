@@ -135,7 +135,7 @@ struct PerfCardView: View {
     private func cell(_ row: PerfCardRow) -> some View {
         VStack(alignment: centred ? .center : .leading, spacing: 0) {
             Text(row.value).font(.system(size: fontSize, weight: .bold, design: .rounded).monospacedDigit()).foregroundStyle(row.tint ?? .white).lineLimit(1)
-            Text(row.label).font(.system(size: max(7, fontSize * 0.7), weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.5)).lineLimit(1)
+            Text(LocalizedStringKey(row.label)).font(.system(size: max(7, fontSize * 0.7), weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.5)).lineLimit(1)
         }
     }
 

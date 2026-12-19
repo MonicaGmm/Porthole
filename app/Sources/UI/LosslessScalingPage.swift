@@ -22,7 +22,7 @@ struct LosslessScalingPage: View {
                 PageScaffold(title: "Lossless Scaling", symbol: "wand.and.rays",
                              subtitle: "Frame generation from Lossless Scaling works for people who bought it on Steam. This page checks your purchase and downloads your copy.") {
                     yourCopy
-                    if let message = ls.message { Text(message).font(.footnote).foregroundStyle(Theme.warn).padding(.horizontal, 6) }
+                    if let message = ls.message { Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(Theme.warn).padding(.horizontal, 6) }
                 }
                 .frame(maxWidth: 820).frame(maxWidth: .infinity)
             }

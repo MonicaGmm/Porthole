@@ -76,7 +76,7 @@ struct StoreSwitcher: View {
         }
         .buttonStyle(.plain)
         .focusTarget(id, radius: 20, scale: 1.1, action: action)
-        .accessibilityLabel(label)
+        .accessibilityLabel(LocalizedStringKey(label))
     }
 }
 

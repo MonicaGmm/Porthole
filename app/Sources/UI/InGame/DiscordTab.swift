@@ -341,7 +341,7 @@ struct DiscordTab: View {
     private func volumeRow(title: String, id: String, value: Double, range: ClosedRange<Double>, set: @escaping (Double) -> Void) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.text)
+                Text(LocalizedStringKey(title)).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.text)
                 Spacer()
                 Text("\(Int(value))%").font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.accent).monospacedDigit()
             }

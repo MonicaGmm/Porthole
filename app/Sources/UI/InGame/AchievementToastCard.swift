@@ -21,7 +21,7 @@ struct AchievementToastCard: View {
             VStack(alignment: .leading, spacing: 3) {
                 Label("ACHIEVEMENT UNLOCKED", systemImage: "trophy.fill").font(.system(size: 10.5, weight: .heavy, design: .rounded)).tracking(0.8).foregroundStyle(BannerColors.gold)
                 Text(name).font(.system(size: 16, weight: .bold, design: .rounded)).foregroundStyle(.white).lineLimit(1)
-                if !detail.isEmpty { Text(detail).font(.system(size: 12.5)).foregroundStyle(.white.opacity(0.78)).lineLimit(2).fixedSize(horizontal: false, vertical: true) }
+                if !detail.isEmpty { Text(LocalizedStringKey(detail)).font(.system(size: 12.5)).foregroundStyle(.white.opacity(0.78)).lineLimit(2).fixedSize(horizontal: false, vertical: true) }
             }
             Spacer(minLength: 0)
         }

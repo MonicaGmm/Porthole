@@ -158,9 +158,9 @@ struct SteamCloudContent: View {
                 if actions.checking && preview == nil {
                     HStack(spacing: 10) { ProgressView().tint(Theme.accent); Text("Checking your saves\u{2026}").font(.footnote).foregroundStyle(Theme.textDim) }.padding(.horizontal, 6)
                 } else if let preview {
-                    Text(preview.summary).font(.system(size: 17, weight: .semibold, design: .rounded)).foregroundStyle(preview.isInStep ? Theme.text : Theme.accent).padding(.horizontal, 6)
+                    Text(LocalizedStringKey(preview.summary)).font(.system(size: 17, weight: .semibold, design: .rounded)).foregroundStyle(preview.isInStep ? Theme.text : Theme.accent).padding(.horizontal, 6)
                 }
-                if let message = actions.checkFailure { Text(message).font(.footnote).foregroundStyle(Theme.warn).padding(.horizontal, 6) }
+                if let message = actions.checkFailure { Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(Theme.warn).padding(.horizontal, 6) }
             }
             fileList("To upload", preview?.toUpload ?? [], note: "On this device and not on Steam yet, or changed here.")
             fileList("To download", preview?.toDownload ?? [], note: "On Steam and missing or older here.")

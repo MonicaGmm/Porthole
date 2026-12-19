@@ -113,7 +113,7 @@ struct ReportSheet: View {
                     ForEach(CompatTag.allCases) { tag in
                         let on = tags.contains(tag)
                         Button { if on { tags.remove(tag) } else { tags.insert(tag) } } label: {
-                            Text(tag.title).font(.system(size: 13, weight: .semibold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.8)
+                            Text(LocalizedStringKey(tag.title)).font(.system(size: 13, weight: .semibold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.8)
                                 .frame(maxWidth: .infinity, minHeight: 40).foregroundStyle(on ? Theme.onAccent : Theme.text)
                                 .background { if on { Capsule().fill(Theme.accentGradient) } else { Capsule().fill(Theme.panelHigh) } }
                         }

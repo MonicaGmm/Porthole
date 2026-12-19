@@ -23,12 +23,12 @@ struct StoreBadge: View {
         if store == .ea {
             // No logo of EA's is shipped: a plain "EA" mark in the store's colour says where the game is from.
             Text("EA").font(.system(size: size * 0.52, weight: .black, design: .rounded)).foregroundStyle(store.tint)
-                .frame(width: size, height: size).accessibilityLabel(store.title)
+                .frame(width: size, height: size).accessibilityLabel(LocalizedStringKey(store.title))
         } else {
         Image(uiImage: UIImage(named: asset) ?? Bundle.main.path(forResource: asset, ofType: "png").flatMap { UIImage(contentsOfFile: $0) } ?? UIImage())   // the loose file is for the UI preview app, which has no asset catalog
         .resizable().interpolation(.high).scaledToFit()
         .frame(width: size, height: size)
-        .accessibilityLabel(store.title)
+        .accessibilityLabel(LocalizedStringKey(store.title))
         }
     }
 }
@@ -51,7 +51,7 @@ struct StoreChip: View {
     var body: some View {
         HStack(spacing: 6) {
             StoreBadgeBacked(store: store, size: 22)
-            Text(store.title).font(.caption.weight(.semibold)).lineLimit(1).fixedSize()
+            Text(LocalizedStringKey(store.title)).font(.caption.weight(.semibold)).lineLimit(1).fixedSize()
         }
         .foregroundStyle(.white)
         .padding(.leading, 4).padding(.trailing, 10).padding(.vertical, 3)

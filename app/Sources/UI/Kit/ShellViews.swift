@@ -144,7 +144,7 @@ private struct HelpChip: View {
 private struct ShoulderGlyph: View {
     let text: String
     var body: some View {
-        Text(text).font(.system(size: 11, weight: .heavy, design: .rounded)).foregroundStyle(Theme.textDim)
+        Text(LocalizedStringKey(text)).font(.system(size: 11, weight: .heavy, design: .rounded)).foregroundStyle(Theme.textDim)
             .padding(.horizontal, 6).padding(.vertical, 3).background(Theme.panel, in: Capsule())
     }
 }
@@ -177,7 +177,7 @@ struct TabPill: View {
 
     var body: some View {
         Button(action: action) {
-            Text(tab.title)
+            Text(LocalizedStringKey(tab.title))
                 .font(.system(size: tighter ? 13 : (roomy ? (slim ? 16 : 19) : (tight ? 14 : 15)), weight: selected ? .heavy : .semibold, design: .rounded))
                 .foregroundStyle(selected ? Theme.text : Theme.textDim)
                 .lineLimit(1).fixedSize()
@@ -202,7 +202,7 @@ struct TabPill: View {
         }
         .buttonStyle(.plain)
         // Not a D-pad target on purpose: the sections change with LB and RB (RootView) or a tap, so Up never lands on the bar and Left / Right never wander along it.
-        .accessibilityLabel(tab.title)
+        .accessibilityLabel(LocalizedStringKey(tab.title))
     }
 }
 

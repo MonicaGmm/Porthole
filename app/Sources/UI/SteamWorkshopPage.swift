@@ -24,7 +24,7 @@ struct WorkshopBetaNotice: View {
                 Text(WorkshopBeta.headline).font(.system(size: compact ? 14 : 16, weight: .bold, design: .rounded)).foregroundStyle(Theme.text)
                 BetaBadge()
             }
-            Text(WorkshopBeta.text).font(.system(size: compact ? 12 : 14)).foregroundStyle(Theme.text.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
+            Text(LocalizedStringKey(WorkshopBeta.text)).font(.system(size: compact ? 12 : 14)).foregroundStyle(Theme.text.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
             Button(action: dismiss) {
                 Text("I understand").font(.system(size: compact ? 13 : 14, weight: .bold, design: .rounded)).foregroundStyle(Theme.onAccent)
                     .padding(.horizontal, 20).padding(.vertical, 8).background(Theme.accent, in: Capsule())
@@ -147,8 +147,8 @@ struct SteamWorkshopContent: View {
                 }
                 .frame(width: 72, height: 72).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(item.title).font(.system(size: 16, weight: .semibold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(2).multilineTextAlignment(.leading)
-                    if !item.summary.isEmpty { Text(item.summary).font(.footnote).foregroundStyle(Theme.textDim).lineLimit(2).multilineTextAlignment(.leading) }
+                    Text(LocalizedStringKey(item.title)).font(.system(size: 16, weight: .semibold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(2).multilineTextAlignment(.leading)
+                    if !item.summary.isEmpty { Text(LocalizedStringKey(item.summary)).font(.footnote).foregroundStyle(Theme.textDim).lineLimit(2).multilineTextAlignment(.leading) }
                     Text(stats(item)).font(.caption).foregroundStyle(Theme.textDim)
                     status(state: state, subscribed: isSubscribed, present: present, item: item)
                 }

@@ -62,7 +62,7 @@ struct AmazonGameTile: View {
             .buttonStyle(TilePress())
             .focusTarget("ag-\(game.id)", radius: 18, scale: 1.1, action: open)
             VStack(alignment: .leading, spacing: 3) {
-                Text(game.title).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
+                Text(LocalizedStringKey(game.title)).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
                 if install?.state == .active {
                     TileProgress(value: install?.progress.fraction ?? 0)
                     Text(EpicText.progress(install?.progress ?? SteamDownloadProgress())).font(.caption2).foregroundStyle(Theme.textDim)
@@ -167,7 +167,7 @@ struct AmazonGameSheet: View {
         }
     }
 
-    private func note(_ text: String) -> some View { Text(text).font(.footnote).foregroundStyle(Theme.textDim) }
+    private func note(_ text: String) -> some View { Text(LocalizedStringKey(text)).font(.footnote).foregroundStyle(Theme.textDim) }
 
     private func button(_ title: String, symbol: String, prominent: Bool = false, role: ButtonRole? = nil, action: @escaping () -> Void) -> some View {
         StoreSheetButton(title: title, symbol: symbol, prominent: prominent, destructive: role == .destructive, action: action)

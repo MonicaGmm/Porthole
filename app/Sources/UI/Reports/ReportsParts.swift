@@ -44,7 +44,7 @@ struct ReportsChip: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                Text(title)
+                Text(LocalizedStringKey(title))
                 if let count { Text("\(count)").monospacedDigit().opacity(0.75) }
             }
             .font(.system(size: 14, weight: .bold, design: .rounded)).lineLimit(1).fixedSize()
@@ -68,7 +68,7 @@ struct ReportsSummaryCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(headline).font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
-            Text(detail).font(.footnote).foregroundStyle(Theme.textDim)
+            Text(LocalizedStringKey(detail)).font(.footnote).foregroundStyle(Theme.textDim)
             VerdictBar(parts: [.init(id: "g", amount: summary.great, color: Theme.good), .init(id: "p", amount: summary.playable, color: Theme.warn),
                                .init(id: "b", amount: summary.broken, color: Theme.bad), .init(id: "u", amount: summary.untested, color: Theme.textDim.opacity(0.5))])
         }
@@ -111,8 +111,8 @@ struct VerdictHero: View {
             HStack(spacing: 14) {
                 Image(systemName: symbol).font(.system(size: 34, weight: .bold)).foregroundStyle(tint)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
-                    Text(detail).font(.footnote).foregroundStyle(Theme.textDim)
+                    Text(LocalizedStringKey(title)).font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
+                    Text(LocalizedStringKey(detail)).font(.footnote).foregroundStyle(Theme.textDim)
                 }
                 Spacer(minLength: 0)
             }
@@ -195,8 +195,8 @@ struct ReportDetailView: View {
                 HStack(spacing: 14) {
                     Image(systemName: data.rating.symbol).font(.system(size: 34, weight: .bold)).foregroundStyle(data.rating.color)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(data.rating.title).font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
-                        Text(data.rating.detail).font(.footnote).foregroundStyle(Theme.textDim)
+                        Text(LocalizedStringKey(data.rating.title)).font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
+                        Text(LocalizedStringKey(data.rating.detail)).font(.footnote).foregroundStyle(Theme.textDim)
                     }
                     Spacer(minLength: 0)
                 }

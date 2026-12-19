@@ -280,7 +280,7 @@ private struct GameMenuPanel: View {
                 Text("The menu has tabs").font(.system(size: 15, weight: .bold, design: .rounded)).foregroundStyle(Theme.text)
             }
             ForEach(GuideCatalog.gameMenu.steps, id: \.title) { step in
-                (Text(step.title + ": ").font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.text) + Text(step.text).font(.system(size: 13)).foregroundStyle(Theme.text.opacity(0.85)))
+                (Text(step.title + ": ").font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.text) + Text(LocalizedStringKey(step.text)).font(.system(size: 13)).foregroundStyle(Theme.text.opacity(0.85)))
                     .fixedSize(horizontal: false, vertical: true)
             }
             Text("Close it with the Close button (on an iPad also the handle on its edge), or swipe it to the right. With a controller: hold \(padKind.menuChordName) to open it, the D-pad to move, \(padKind.glyph("A")) to press, \(padKind.glyph("B")) to close, \(padKind.glyph("LB")) and \(padKind.glyph("RB")) to change tab.").font(.system(size: 12)).foregroundStyle(Theme.textDim)
@@ -502,7 +502,7 @@ private struct ProcessorCard: View {
                 Image(systemName: "cpu").font(.system(size: 16, weight: .semibold)).foregroundStyle(color)
                     .frame(width: 36, height: 36).background(color.opacity(0.16), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.text)
+                    Text(LocalizedStringKey(title)).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.text)
                     Text("Heat: \(CPUClampMonitor.thermalName) \u{00B7} pressure: \(CPUClampMonitor.pressureName(monitor.pressure))")
                         .font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.textDim)
                 }
@@ -590,14 +590,14 @@ private struct OverlayDetails: View {
 
     private func labeled<V: View>(_ title: String, @ViewBuilder _ content: () -> V) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.textDim)
+            Text(LocalizedStringKey(title)).font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.textDim)
             content()
         }
     }
 
     private func pill(_ title: String, on: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title).font(.system(size: regular ? 15 : 13, weight: .semibold)).lineLimit(1)
+            Text(LocalizedStringKey(title)).font(.system(size: regular ? 15 : 13, weight: .semibold)).lineLimit(1)
                 .foregroundStyle(on ? Theme.onAccent : Theme.text)
                 .frame(maxWidth: .infinity, minHeight: regular ? 44 : 36)
                 .background(on ? AnyShapeStyle(Theme.accentGradient) : AnyShapeStyle(Theme.panelHigh), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
@@ -617,7 +617,7 @@ private struct FlowChips: View {
                 Button { overlay.toggle(metric) } label: {
                     HStack(spacing: 4) {
                         if on { Image(systemName: "checkmark").font(.system(size: 10, weight: .bold)) }
-                        Text(metric.title).font(.system(size: 13, weight: .semibold))
+                        Text(LocalizedStringKey(metric.title)).font(.system(size: 13, weight: .semibold))
                     }
                     .foregroundStyle(on ? Theme.onAccent : Theme.text)
                     .padding(.horizontal, 11).frame(minHeight: 34)
@@ -643,7 +643,7 @@ private struct MenuStepper: View {
     @Environment(\.menuRegular) private var regular
     var body: some View {
         HStack {
-            Text(title).font(.system(size: regular ? 17 : 15, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(1)
+            Text(LocalizedStringKey(title)).font(.system(size: regular ? 17 : 15, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(1)
             Spacer()
             button("minus", "\(id)-less", less)
             Text(value).font(.system(size: regular ? 17 : 15, weight: .semibold, design: .monospaced)).foregroundStyle(Theme.text).frame(minWidth: regular ? 64 : 52)
@@ -678,7 +678,7 @@ private struct LayoutChips: View {
 
     private func chip(_ title: String, selected: Bool, id: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title).font(.system(size: regular ? 15 : 13, weight: .semibold)).foregroundStyle(selected ? Theme.onAccent : Theme.text)
+            Text(LocalizedStringKey(title)).font(.system(size: regular ? 15 : 13, weight: .semibold)).foregroundStyle(selected ? Theme.onAccent : Theme.text)
                 .padding(.horizontal, regular ? 16 : 12).frame(minHeight: regular ? 42 : 34)
                 .background(selected ? AnyShapeStyle(Theme.accentGradient) : AnyShapeStyle(Theme.panelHigh), in: Capsule())
         }
@@ -788,7 +788,7 @@ private struct ControlsTab: View {
                     Spacer(minLength: 8)
                     ForEach(TrackpadEngine.Speed.allCases, id: \.self) { speed in
                         Button { model.setPointerSpeed(speed) } label: {
-                            Text(speed.title).font(.system(size: 13, weight: .semibold)).foregroundStyle(model.pointerSpeed == speed ? Theme.onAccent : Theme.text)
+                            Text(LocalizedStringKey(speed.title)).font(.system(size: 13, weight: .semibold)).foregroundStyle(model.pointerSpeed == speed ? Theme.onAccent : Theme.text)
                                 .padding(.horizontal, 11).frame(minHeight: 34)
                                 .background(model.pointerSpeed == speed ? AnyShapeStyle(Theme.accentGradient) : AnyShapeStyle(Theme.panelHigh), in: Capsule())
                         }

@@ -48,7 +48,7 @@ struct PillButton: View {
         Button(action: { if enabled { action() } }) {
             HStack(spacing: 8) {
                 if let symbol { Image(systemName: symbol).font(.subheadline.weight(.bold)) }
-                Text(title).font(.system(size: 16, weight: .bold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.8)
+                Text(LocalizedStringKey(title)).font(.system(size: 16, weight: .bold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.8)
             }
             .foregroundStyle(foreground)
             .padding(.vertical, 12).padding(.horizontal, 22)
@@ -119,8 +119,8 @@ struct InfoPopover: View {
         ZStack {
             AmbientBackdrop(animated: false)
             VStack(alignment: .leading, spacing: 14) {
-                if let title { Text(title).font(.system(size: 20, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text) }
-                ScrollView { Text(text).font(.system(size: 16)).foregroundStyle(Theme.text.opacity(0.92)).frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true) }
+                if let title { Text(LocalizedStringKey(title)).font(.system(size: 20, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text) }
+                ScrollView { Text(LocalizedStringKey(text)).font(.system(size: 16)).foregroundStyle(Theme.text.opacity(0.92)).frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true) }
                 HStack {
                     if let helpMessage { PillButton(id: "info-help", title: "What does this mean?", symbol: "questionmark.circle") { DocsLink.open(helpMessage) } }
                     else if let docsTopic, DocsLink.documented(docsTopic) {
@@ -150,7 +150,7 @@ struct GlowChip: View {
     var body: some View {
         HStack(spacing: 5) {
             if let symbol { Image(systemName: symbol).font(.caption2.weight(.bold)) }
-            Text(text).font(.caption.weight(.semibold)).lineLimit(1).fixedSize()
+            Text(LocalizedStringKey(text)).font(.caption.weight(.semibold)).lineLimit(1).fixedSize()
         }
         .foregroundStyle(tint)
         .padding(.horizontal, 10).padding(.vertical, 5)
@@ -223,7 +223,7 @@ struct ControllerHints: View {
                 HStack(spacing: 5) {
                     Text(hint.glyph).font(.system(size: 11, weight: .heavy, design: .rounded)).foregroundStyle(Theme.onAccent).lineLimit(1).fixedSize()
                         .padding(.horizontal, 6).frame(minWidth: 22, minHeight: 22).background(Theme.accent, in: Capsule())
-                    Text(hint.label).font(.caption.weight(.semibold)).foregroundStyle(Theme.textDim).lineLimit(1).fixedSize()
+                    Text(LocalizedStringKey(hint.label)).font(.caption.weight(.semibold)).foregroundStyle(Theme.textDim).lineLimit(1).fixedSize()
                 }
             }
         }
@@ -238,7 +238,7 @@ struct SectionTitle: View {
     init(_ text: String, trailing: AnyView? = nil) { self.text = text; self.trailing = trailing }
     var body: some View {
         HStack {
-            Text(text).font(.system(size: 20, weight: .bold, design: .rounded)).foregroundStyle(Theme.text)
+            Text(LocalizedStringKey(text)).font(.system(size: 20, weight: .bold, design: .rounded)).foregroundStyle(Theme.text)
             Spacer()
             trailing
         }
@@ -284,7 +284,7 @@ struct SegmentedPills: View {
             ForEach(options) { option in
                 let on = selection == option.id
                 Button { pick(option.id) } label: {
-                    Text(option.title).font(.system(size: 15, weight: .bold, design: .rounded)).lineLimit(1).fixedSize()
+                    Text(LocalizedStringKey(option.title)).font(.system(size: 15, weight: .bold, design: .rounded)).lineLimit(1).fixedSize()
                         .foregroundStyle(on ? Theme.onAccent : Theme.textDim)
                         .padding(.horizontal, 18).frame(minHeight: 40)
                         .background { if on { Capsule().fill(Theme.accentGradient) } }
@@ -318,6 +318,6 @@ struct IconPillButton: View {
         }
         .buttonStyle(.plain)
         .focusTarget(id, radius: 22, scale: 1.08, action: action)
-        .accessibilityLabel(label)
+        .accessibilityLabel(LocalizedStringKey(label))
     }
 }

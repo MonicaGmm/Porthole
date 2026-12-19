@@ -22,7 +22,7 @@ struct MicLevelBar: View {
                 .animation(.linear(duration: 0.1), value: level)
             }
             .frame(height: 8)
-            Text(caption).font(.caption).foregroundStyle(Theme.textDim)
+            Text(LocalizedStringKey(caption)).font(.caption).foregroundStyle(Theme.textDim)
         }
         .onAppear { discord.watchMicLevel(true) }
         .onDisappear { discord.watchMicLevel(false) }

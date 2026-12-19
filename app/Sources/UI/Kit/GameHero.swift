@@ -78,7 +78,7 @@ struct GameStatTiles: View {
                 VStack(alignment: .leading, spacing: 5) {
                     Image(systemName: stat.symbol).font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.accent)
                     Text(stat.value).font(.system(size: 16, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.7)
-                    Text(stat.title).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(1)
+                    Text(LocalizedStringKey(stat.title)).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(1)
                 }
                 .padding(12).frame(maxWidth: .infinity, alignment: .leading)
                 .background(GlassFill.panel, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -117,7 +117,7 @@ struct StoreHero<Art: View, Chips: View, Actions: View>: View {
                 .overlay(RoundedRectangle(cornerRadius: compact ? 18 : 24, style: .continuous).strokeBorder(.white.opacity(0.2), lineWidth: 1))
                 .shadow(color: .black.opacity(0.45), radius: 16, y: 8)
                 .accessibilityElement(children: .ignore).accessibilityLabel(name)
-            if let subtitle, !subtitle.isEmpty { Text(subtitle).font(.system(size: compact ? 13 : 15, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.75)) }
+            if let subtitle, !subtitle.isEmpty { Text(LocalizedStringKey(subtitle)).font(.system(size: compact ? 13 : 15, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.75)) }
             FlowLayout(spacing: 8) { chips }
             actions
             if !stats.isEmpty { GameStatTiles(stats: stats) }

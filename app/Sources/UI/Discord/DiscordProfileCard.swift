@@ -160,7 +160,7 @@ struct DiscordConversationRow: View {
         HStack(spacing: 12) {
             faces
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 16, weight: unread > 0 ? .heavy : .semibold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
+                Text(LocalizedStringKey(title)).font(.system(size: 16, weight: unread > 0 ? .heavy : .semibold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
                 if let preview, !preview.isEmpty { Text(preview).font(.footnote).foregroundStyle(Theme.textDim).lineLimit(1) }
                 else if isGroup { Text("\(users.count + 1) people").font(.footnote).foregroundStyle(Theme.textDim) }
             }

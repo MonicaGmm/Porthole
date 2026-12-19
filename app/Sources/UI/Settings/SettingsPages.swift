@@ -225,7 +225,7 @@ struct ConnectionPage: View {
                         resetDone = true
                     }
                 }
-                if resetDone, let message = tunnel.message { Text(message).font(.footnote).foregroundStyle(Theme.textDim).padding(.horizontal, 6) }
+                if resetDone, let message = tunnel.message { Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(Theme.textDim).padding(.horizontal, 6) }
             }
             }
             if advanced {
@@ -236,7 +236,7 @@ struct ConnectionPage: View {
                     ValueRow(id: "cn-tunnel", symbol: "network", title: "Tunnel", value: tunnel.statusText, statusColor: tunnel.isConnected ? Theme.good : Theme.textDim)
                     if tunnel.isConnected { ActionRow(id: "cn-tun-off", symbol: "power", title: "Turn the tunnel off") { tunnel.disconnect() } }
                     else if InstallCheck.hasTunnel { ActionRow(id: "cn-tun-on", symbol: "power", title: "Turn the tunnel on") { Task { do { try await tunnel.connect() } catch { tunnel.message = ErrorText.plain(error) } } } }
-                    if let message = tunnel.message { Text(message).font(.footnote).foregroundStyle(Theme.bad).padding(.horizontal, 6) }
+                    if let message = tunnel.message { Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(Theme.bad).padding(.horizontal, 6) }
                 }
             }
         }

@@ -56,7 +56,7 @@ struct ControllerPill: View {
         .background(full ? AnyShapeStyle(tint) : AnyShapeStyle(Color.black.opacity(0.6)), in: Capsule())
         .overlay { if !full { Capsule().strokeBorder(tint, style: StrokeStyle(lineWidth: 1.4, dash: [4, 3])) } }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(level.title)
+        .accessibilityLabel(LocalizedStringKey(level.title))
     }
 }
 
@@ -234,7 +234,7 @@ struct BadgeIcon: View {
             .frame(width: size, height: size)
             .background(.black.opacity(0.6), in: Circle())
             .overlay(Circle().strokeBorder(badge.tint.opacity(0.55), lineWidth: 1))
-            .accessibilityLabel(badge.text)
+            .accessibilityLabel(LocalizedStringKey(badge.text))
     }
 }
 
@@ -243,7 +243,7 @@ struct BadgePill: View {
     var body: some View {
         HStack(spacing: 4) {
             Image(systemName: badge.symbol).font(.caption2.weight(.bold))
-            Text(badge.text).font(.caption2.weight(.bold)).lineLimit(1).fixedSize()
+            Text(LocalizedStringKey(badge.text)).font(.caption2.weight(.bold)).lineLimit(1).fixedSize()
         }
         .foregroundStyle(badge.tint)
         .padding(.horizontal, 8).padding(.vertical, 4)
@@ -274,7 +274,7 @@ struct HeroInfo: View {
                 }
                 Text(game.name).font(.system(size: tight ? 28 : 42, weight: .heavy, design: .rounded)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.6)
                     .shadow(color: .black.opacity(0.55), radius: 10, y: 2)
-                Label { Text(game.subtitle) } icon: { Image(systemName: "clock.fill").font(.system(size: tight ? 11 : 12)) }
+                Label { Text(LocalizedStringKey(game.subtitle)) } icon: { Image(systemName: "clock.fill").font(.system(size: tight ? 11 : 12)) }
                     .font(.system(size: tight ? 13 : 15, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.75)).shadow(color: .black.opacity(0.5), radius: 4, y: 1)
                 FlowLayout(spacing: 8) {
                     if let store = game.store { StoreChip(store: store) }
@@ -358,7 +358,7 @@ struct NoticeStrip: View {
                         Button { act(n) } label: {
                             HStack(spacing: 8) {
                                 if n.spinner { ProgressView().controlSize(.small).tint(n.tint) } else { Image(systemName: n.symbol).font(.subheadline.weight(.bold)).foregroundStyle(n.tint) }
-                                Text(n.title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
+                                Text(LocalizedStringKey(n.title)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
                                 if let action = n.actionTitle { Text(action).font(.caption.weight(.heavy)).foregroundStyle(Theme.onAccent).padding(.horizontal, 9).padding(.vertical, 3).background(n.tint, in: Capsule()) }
                             }
                             .padding(.leading, 14).padding(.trailing, n.detail == nil ? 14 : 4).padding(.vertical, compact ? 4 : 8)
@@ -460,7 +460,7 @@ struct GameListRow: View {
                         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     VStack(alignment: .leading, spacing: 4) {
                         Text(game.name).font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
-                        Text(game.subtitle).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(1)
+                        Text(LocalizedStringKey(game.subtitle)).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(1)
                         HStack(spacing: 6) {
                             if let badge = game.badge { BadgeIcon(badge: badge, size: 22) }
                             if let level = game.controller { ControllerPill(level: level, compact: true, iconOnly: true) }
@@ -597,7 +597,7 @@ struct HomeView: View {
                             VStack(alignment: .leading, spacing: 6) {
                                 GameTile(game: game, width: cell, focusScale: 1.05, play: { play(game) }) { open(game) }
                                 Text(game.name).font(.system(size: 14, weight: .bold, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
-                                Text(game.subtitle).font(.system(size: 11, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(1)
+                                Text(LocalizedStringKey(game.subtitle)).font(.system(size: 11, weight: .medium, design: .rounded)).foregroundStyle(Theme.textDim).lineLimit(1)
                             }
                             .frame(width: cell, alignment: .leading)
                             .contextMenu { if let menu { menu(game) } }

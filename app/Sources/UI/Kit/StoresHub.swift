@@ -148,7 +148,7 @@ struct StoresHubView: View {
                 HStack(spacing: 14) {
                     StoreBadgeBacked(store: card.store, size: 52).shadow(color: tint.opacity(card.signedIn ? 0.6 : 0.25), radius: 12)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(card.store.title).font(.system(size: 20, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
+                        Text(LocalizedStringKey(card.store.title)).font(.system(size: 20, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).lineLimit(1)
                         HStack(spacing: 6) {
                             Circle().fill(card.signedIn ? Theme.good : Theme.textDim.opacity(0.6)).frame(width: 7, height: 7)
                             Text(card.signedIn ? (card.account.map { "Signed in as \($0)" } ?? "Signed in") : "Not signed in")

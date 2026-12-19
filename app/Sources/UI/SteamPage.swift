@@ -184,7 +184,7 @@ struct SteamGamePage: View {
     }
 
     private func chip(_ symbol: String, _ text: String, _ tint: Color) -> some View {
-        HStack(spacing: 5) { Image(systemName: symbol).font(.system(size: 12, weight: .bold)); Text(text).font(.system(size: 13, weight: .semibold)) }
+        HStack(spacing: 5) { Image(systemName: symbol).font(.system(size: 12, weight: .bold)); Text(LocalizedStringKey(text)).font(.system(size: 13, weight: .semibold)) }
             .foregroundStyle(tint).padding(.horizontal, 12).padding(.vertical, 7).background(tint.opacity(0.15), in: Capsule())
     }
 

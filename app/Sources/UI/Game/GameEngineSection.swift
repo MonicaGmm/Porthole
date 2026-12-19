@@ -341,7 +341,7 @@ struct EngineLineHelp: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(key).font(.system(size: 14, weight: .semibold, design: .monospaced)).foregroundStyle(Theme.text)
                         if let option = EngineLineCatalog.byKey[key] {
-                            if !option.title.isEmpty { Text(option.title).font(.footnote.weight(.semibold)).foregroundStyle(Theme.textDim) }
+                            if !option.title.isEmpty { Text(LocalizedStringKey(option.title)).font(.footnote.weight(.semibold)).foregroundStyle(Theme.textDim) }
                             if !option.note.isEmpty { Text(option.note).font(.footnote).foregroundStyle(Theme.textDim) }
                             if !option.defaultValue.isEmpty { Text("Default: \(option.defaultValue)").font(.caption).foregroundStyle(Theme.textDim) }
                             if DocsLink.documentedEngineLines.contains(key) { Button { if let url = DocsLink.url(forEngineLine: key) { UIApplication.shared.open(url) } } label: {

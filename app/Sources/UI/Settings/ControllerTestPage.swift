@@ -290,9 +290,9 @@ struct StickSettingsContent: View {
         return VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: verdict == .centred ? "checkmark.circle.fill" : "exclamationmark.circle.fill").foregroundStyle(color)
-                Text(title).font(.callout.weight(.semibold))
+                Text(LocalizedStringKey(title)).font(.callout.weight(.semibold))
                 Spacer()
-                Text(verdict.title).font(.callout).foregroundStyle(color)
+                Text(LocalizedStringKey(verdict.title)).font(.callout).foregroundStyle(color)
             }
             Text("Rests \(Int((rest * 100).rounded()))% off the centre.").font(.footnote).foregroundStyle(Theme.textDim)
             if verdict != .centred, suggested > current + 0.004 {
@@ -379,7 +379,7 @@ struct StickDial: View {
             }
             .aspectRatio(1, contentMode: .fit)
             .frame(maxWidth: 150)
-            Text(title).font(.caption.weight(.semibold)).foregroundStyle(Theme.textDim)
+            Text(LocalizedStringKey(title)).font(.caption.weight(.semibold)).foregroundStyle(Theme.textDim)
             Text(String(format: "X %+.2f  Y %+.2f", x, y)).font(.caption.monospacedDigit())
             if zone > 0 {
                 Text(String(format: "Game: X %+.2f  Y %+.2f", shown.x, shown.y)).font(.caption2.monospacedDigit()).foregroundStyle(Theme.accent)
@@ -387,7 +387,7 @@ struct StickDial: View {
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(title)
+        .accessibilityLabel(LocalizedStringKey(title))
         .accessibilityValue(String(format: "x %.2f, y %.2f", x, y))
     }
 }

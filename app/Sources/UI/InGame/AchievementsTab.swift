@@ -65,7 +65,7 @@ struct AchievementsTab: View {
             .frame(width: 48, height: 48).clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous)).opacity(item.unlocked == nil ? 0.75 : 1)
             VStack(alignment: .leading, spacing: 2) {
                 Text(secret ? "Hidden achievement" : item.name).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(2)
-                if !secret, !item.detail.isEmpty { Text(item.detail).font(.system(size: 12)).foregroundStyle(Theme.textDim).lineLimit(3) }
+                if !secret, !item.detail.isEmpty { Text(LocalizedStringKey(item.detail)).font(.system(size: 12)).foregroundStyle(Theme.textDim).lineLimit(3) }
                 if !line.isEmpty { Text(line.joined(separator: " \u{00B7} ")).font(.system(size: 11)).foregroundStyle(item.unlocked == nil ? Theme.textDim : Theme.good) }
             }
             Spacer(minLength: 4)

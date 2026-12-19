@@ -31,7 +31,7 @@ struct GameTourView: View {
                     if index == 3 {
                         // The last step is a list; it has all the room, with its heading above it.
                         VStack(spacing: 14) {
-                            Text(step.title).font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
+                            Text(LocalizedStringKey(step.title)).font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text)
                             GestureList()
                         }
                     } else if vSize == .compact { HStack(spacing: 28) { picture; text } } else { VStack(spacing: 22) { picture; text } }
@@ -63,8 +63,8 @@ struct GameTourView: View {
     private var text: some View {
         VStack(spacing: 10) {
             IconTile(symbol: step.symbol, size: vSize == .compact ? 44 : 56)
-            Text(step.title).font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
-            Text(step.text).font(.body).foregroundStyle(Theme.text.opacity(0.88)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            Text(LocalizedStringKey(step.title)).font(.system(size: 24, weight: .heavy, design: .rounded)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
+            Text(LocalizedStringKey(step.text)).font(.body).foregroundStyle(Theme.text.opacity(0.88)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: 460).id(index).transition(.opacity)
     }

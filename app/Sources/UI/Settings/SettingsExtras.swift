@@ -111,7 +111,7 @@ struct UpdatesPage: View {
                 ActionRow(id: "up-explain", symbol: "questionmark.circle.fill", title: "What is this?", subtitle: "Why the app needs a certificate and a profile to update itself", chevron: false) { explaining = true }
                 ActionRow(id: "up-import-cert", symbol: "square.and.arrow.down", title: "Import a certificate (.p12)") { picking = .certificate }
                 ActionRow(id: "up-import-prof", symbol: "square.and.arrow.down", title: "Import a profile (.mobileprovision)") { picking = .profile }
-                if let message = updates.message { Text(message).font(.footnote).foregroundStyle(Theme.bad).padding(.horizontal, 6) }
+                if let message = updates.message { Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(Theme.bad).padding(.horizontal, 6) }
             }
             }
         }
@@ -207,7 +207,7 @@ struct UpdatesPage: View {
 
     private func progressRow(_ title: String, _ fraction: Double) -> some View {
         VStack(spacing: 6) {
-            HStack { Text(title).font(.system(size: 15, weight: .semibold, design: .rounded)).foregroundStyle(Theme.text); Spacer(); Text("\(Int((fraction * 100).rounded()))%").monospacedDigit().foregroundStyle(Theme.textDim) }
+            HStack { Text(LocalizedStringKey(title)).font(.system(size: 15, weight: .semibold, design: .rounded)).foregroundStyle(Theme.text); Spacer(); Text("\(Int((fraction * 100).rounded()))%").monospacedDigit().foregroundStyle(Theme.textDim) }
             if fraction > 0 { ProgressView(value: fraction).tint(Theme.accent) } else { ProgressView().tint(Theme.accent) }
         }
         .padding(14).background(Theme.panel, in: RoundedRectangle(cornerRadius: 16, style: .continuous))

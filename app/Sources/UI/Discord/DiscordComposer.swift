@@ -27,7 +27,7 @@ struct DiscordComposer: View {
             if let context {
                 HStack(spacing: 8) {
                     Image(systemName: context.symbol).font(.system(size: 12, weight: .bold)).foregroundStyle(Theme.accent)
-                    Text(context.title).font(.footnote.weight(.semibold)).foregroundStyle(Theme.textDim).lineLimit(1)
+                    Text(LocalizedStringKey(context.title)).font(.footnote.weight(.semibold)).foregroundStyle(Theme.textDim).lineLimit(1)
                     Spacer(minLength: 4)
                     Button(action: cancelContext) { Image(systemName: "xmark.circle.fill").font(.system(size: 18)).foregroundStyle(Theme.textDim).frame(width: 34, height: 34).contentShape(Rectangle()) }
                         .buttonStyle(.plain).accessibilityLabel("Cancel")
